@@ -23,7 +23,7 @@ algorithm
   end when;
   when sampleTrigger then
     w:=if noEvent(pre(t2) - pre(t1) < eps) then 0
-     else
+      else
        sign(pre(count))*(abs(pre(count)) - 1)*2*pi/(4*pRev)/(pre(t2) - pre(t1));
     count:=0;
     firstEdge:=true;

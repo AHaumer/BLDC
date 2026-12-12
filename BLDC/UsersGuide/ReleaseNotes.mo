@@ -3,6 +3,9 @@ class ReleaseNotes "Release Notes"
   extends Modelica.Icons.ReleaseNotes;
   annotation (Documentation(info="<html>
 
+<h4>v2.1.0 2026-12-12</h4>
+<p>replaced SignalPWM by version from MSL 4.1.0</p>
+
 <h4>v2.0.0 2021-12-20</h4>
 <p>enhanced test examples to evaluate parameters of a permanent magnet synchronous machine</p>
 

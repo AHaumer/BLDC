@@ -15,7 +15,7 @@ equation
   when {edge(A), edge(notA), edge(B), edge(notB)} then
     w=directionOfRotation(A, pre(A), B, pre(B))*
       (if noEvent(time - pre(t0) < eps) or pre(firstEdge) then 0
-          else
+           else
             2*pi/(4*pRev)/(time - pre(t0)));
     firstEdge=false;
     t0=time;
