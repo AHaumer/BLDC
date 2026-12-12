@@ -72,7 +72,6 @@ equation
         Text(
           extent={{-150,120},{150,80}},
           textColor={0,0,255},
-          fillColor={255,255,255},
           textString="%name"),
         Line(points={{0,-30},{-0.545517,38.9449}},
                                      color={95,95,95},

@@ -27,8 +27,10 @@ equation
   when edge(trigger) then
     y_last = if noEvent((time - pre(t0))>eps) then
       if not yGreaterOrEqualZero then pre(x)/(time - pre(t0))
-        else max(0.0, pre(x)/(time - pre(t0)))
-      else pre(y_last);
+           else
+             max(0.0, pre(x)/(time - pre(t0)))
+         else
+           pre(y_last);
     t0 = time;
     reinit(x, 0);
   end when;

@@ -85,10 +85,11 @@ model DemoBLDCwithPWM "Test example: Brushless DC machine drive"
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={20,-10})));
-  FromMSL.SignalPWM pwm(
+  Modelica.Electrical.PowerConverters.DCDC.Control.SignalPWM
+                    pwm(
       useConstantDutyCycle=false,
       f=fS,
-      refType=BLDC.FromMSL.SingleReferenceType.Triangle)
+    refType=Modelica.Electrical.PowerConverters.Types.SingleReferenceType.Triangle)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
