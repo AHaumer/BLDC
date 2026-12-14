@@ -106,6 +106,15 @@ model DemoBLDCwithPWM "Test example: Brushless DC machine drive"
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={30,50})));
+  ToMSL.TriggeredMean triggeredMeanDC
+    annotation (Placement(transformation(extent={{50,40},{70,60}})));
+  ToMSL.TriggeredMean triggeredMeanAC
+    annotation (Placement(transformation(extent={{50,0},{70,-20}})));
+  Utilities.MeasurementTrigger measurementTrigger(m=smpmData.m)  annotation (
+      Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=180,
+        origin={80,20})));
 initial equation
   smpm.is[1:2] = zeros(2);
 equation
@@ -150,6 +159,16 @@ equation
     annotation (Line(points={{30,70},{30,60}}, color={0,0,255}));
   connect(currentSensor.n, inverter.dc_p)
     annotation (Line(points={{30,40},{26,40},{26,30}}, color={0,0,255}));
+  connect(currentRMSSensor.I, triggeredMeanAC.u)
+    annotation (Line(points={{31,-10},{48,-10}}, color={0,0,127}));
+  connect(currentSensor.i, triggeredMeanDC.u)
+    annotation (Line(points={{41,50},{48,50}}, color={0,0,127}));
+  connect(measurementTrigger.y, triggeredMeanDC.trigger)
+    annotation (Line(points={{69,20},{60,20},{60,38}}, color={255,0,255}));
+  connect(measurementTrigger.y, triggeredMeanAC.trigger)
+    annotation (Line(points={{69,20},{60,20},{60,2}}, color={255,0,255}));
+  connect(hallSensor.yC, measurementTrigger.u) annotation (Line(points={{40,-71},
+          {40,-90},{100,-90},{100,20},{92,20}}, color={255,0,255}));
   annotation (experiment(
       StopTime=2,
       Interval=1e-05,

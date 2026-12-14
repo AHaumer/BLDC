@@ -1,0 +1,3 @@
+Time
+rotator.y[1]
+rotator.y[2]
