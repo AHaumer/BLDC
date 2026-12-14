@@ -1,7 +1,7 @@
 within ;
 package BLDC "Brushless DC drives"
 
-  annotation (version="2.1.1", versionDate="2026-12-14",
+  annotation (version="2.x.x", versionDate="2026-xx-xx",
   uses(Modelica(version="4.1.0"), ModelicaServices(version="4.1.0"),
     Complex(version="4.1.0")),
     Documentation(info="<html>
